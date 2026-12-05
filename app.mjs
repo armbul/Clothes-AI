@@ -1,0 +1,41 @@
+import {CaptureGate,measure} from './guidance.mjs';
+const $=id=>document.getElementById(id), video=$('video'),canvas=$('canvas'),ink=canvas.getContext('2d');
+let spaghetti=null,stream=null,frozen=null,anchors=[],ticket=0,previousVideo=-1,gate=new CaptureGate();
+const SDK='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21';
+async function stop(){ticket++;stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;spaghetti?.close();spaghetti=null;frozen=null;anchors=[];gate.reset();ink.clearRect(0,0,canvas.width,canvas.height);$('result').textContent='';$('calibration').textContent='';$('status').textContent='Camera off. Local results cleared.';$('progress').value=0;$('start').disabled=false;$('stop').disabled=true;$('again').disabled=true;}
+$('stop').onclick=stop;
+$('again').onclick=()=>{frozen=null;anchors=[];gate.reset();$('result').textContent='';$('calibration').textContent='';$('again').disabled=true;};
+$('start').onclick=async()=>{
+  const mine=++ticket;$('start').disabled=true;$('stop').disabled=false;$('status').textContent='Loading pose model…';
+  try{
+    const {FilesetResolver,PoseLandmarker}=await import(SDK+'/vision_bundle.mjs');
+    const files=await FilesetResolver.forVisionTasks(SDK+'/wasm');
+    const model=await PoseLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',delegate:'CPU'},runningMode:'VIDEO',numPoses:2,minPoseDetectionConfidence:.7,minPosePresenceConfidence:.7,minTrackingConfidence:.7});
+    if(mine!==ticket){model.close();return;}spaghetti=model;
+    const camera=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
+    if(mine!==ticket){camera.getTracks().forEach(t=>t.stop());return;}stream=camera;video.srcObject=camera;await video.play();
+    canvas.width=video.videoWidth;canvas.height=video.videoHeight;previousVideo=-1;
+    function frame(){
+      if(mine!==ticket)return;
+      try{
+        if(!frozen&&video.readyState>=2&&video.currentTime!==previousVideo){
+          previousVideo=video.currentTime;ink.drawImage(video,0,0,canvas.width,canvas.height);
+          const poses=spaghetti.detectForVideo(video,performance.now()).landmarks;
+          const status=gate.update(poses,performance.now());$('status').textContent=status.message;$('progress').value=status.progress;
+          if(status.capture){frozen=structuredClone(poses[0]);anchors=[];$('again').disabled=false;$('status').textContent='Captured locally. Calibrate the frame.';$('calibration').textContent='Click the crown (top of your head), then the floor directly under your heels. An assistant may help.';}
+        }
+        requestAnimationFrame(frame);
+      }catch(error){stop();$('status').textContent='Pose processing stopped: '+error.message;}
+    }
+    frame();
+  }catch(error){await stop();$('status').textContent='Camera/model unavailable: '+error.message;}
+};
+canvas.onclick=e=>{
+  if(!frozen||anchors.length>=2)return;
+  const box=canvas.getBoundingClientRect();anchors.push({x:(e.clientX-box.left)/box.width,y:(e.clientY-box.top)/box.height});
+  if(anchors.length===2){
+    try{const result=measure(frozen,anchors,Number($('height').value),canvas.width,canvas.height);$('result').textContent=JSON.stringify(result,null,2);$('calibration').textContent='Provisional 2D landmark distances only. No waist, chest, hip circumference or automatic garment size.';}
+    catch(error){anchors=[];$('calibration').textContent=error.message+'. Click both anchors again.';}
+  }
+};
+window.addEventListener('pagehide',()=>{ticket++;stream?.getTracks().forEach(t=>t.stop());});

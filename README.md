@@ -1,0 +1,36 @@
+# Clothes AI
+
+An experimental camera-guided capture app for clothing measurement research.
+It detects pose landmarks locally, asks someone to move closer, step back, center
+themselves or face forward, and captures a frame after stable observations.
+After two manual calibration clicks and a known height, it computes provisional
+2D shoulder and torso landmark distances. It does not estimate circumferences,
+body composition, a 3D body model or a tailoring-ready size.
+
+## Run locally
+
+From this folder, using Python 3 and Node.js 20+:
+
+```bash
+node --test *.test.mjs
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open http://localhost:8000 in a modern browser. Camera access requires localhost
+or HTTPS and a user permission gesture. Click Start camera, allow camera access,
+follow the guidance, then click the crown of the head and floor below the heels
+on the frozen frame. Enter actual height in centimetres. Retake clears the local
+result; Stop and clear shuts down tracks and clears the frame. No microphone
+access, upload endpoint, saved photo, analytics or persistent body profile is
+implemented. There is no need to undress.
+
+Starting the camera downloads MediaPipe JavaScript/WASM from jsDelivr and a public
+pose model from Google storage. Those requests disclose normal connection metadata
+to those providers. The app sends them no image frames or measurements. External
+asset loading requires internet; inference is local. No paid API or paid compute
+is enabled. Model assets are not committed to this repository.
+
+Read [the technical guide](MEASUREMENT_EXPLAINED.md), [roadmap](ROADMAP.md) and
+[development log](DEVELOPMENT_LOG.md). The new app code and authored synthetic
+landmark tests use the repository's MIT terms. MediaPipe is a separate dependency
+with its own notices and terms; see the guide. Development is AI-assisted.

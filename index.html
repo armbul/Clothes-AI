@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Clothes AI</title>
+<style>body{font:18px system-ui;max-width:850px;margin:2rem auto;padding:1rem;background:#eff5f6;color:#172d36}button,input{font:inherit;padding:.6rem;margin:.3rem}canvas{width:100%;background:#172d36}video{display:none}#status{font-size:1.4rem;min-height:3rem}pre{white-space:pre-wrap}button:disabled{opacity:.5}</style>
+<h1>Clothes AI</h1><p>Camera-guided clothing capture. Experimental skeletal distances, not tailoring-ready sizes.</p>
+<p>Video is processed in this browser. Starting loads MediaPipe code and a public model from external servers. Frames and measurements are not uploaded by this app. No recording or saved body profile.</p>
+<label>Known height in centimetres <input id="height" type="number" value="170" min="80" max="250"></label>
+<p>Wear close-fitting clothing, face the camera and keep your whole body visible. Use a level camera with no tilt. No need to undress.</p>
+<button id="start">Start camera</button><button id="stop" disabled>Stop and clear</button><button id="again" disabled>Retake</button><p id="status" role="status" aria-live="polite">Camera off.</p>
+<progress id="progress" max="1" value="0"></progress><video id="video" playsinline muted></video><canvas id="canvas" width="640" height="480"></canvas>
+<p id="calibration"></p><pre id="result"></pre><script type="module" src="app.mjs"></script></html>
