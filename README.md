@@ -34,3 +34,5 @@ Read [the technical guide](MEASUREMENT_EXPLAINED.md), [roadmap](ROADMAP.md) and
 [development log](DEVELOPMENT_LOG.md). The new app code and authored synthetic
 landmark tests use the repository's MIT terms. MediaPipe is a separate dependency
 with its own notices and terms; see the guide. Development is AI-assisted.
+
+Read the [camera startup and cancellation guide](CAMERA_LIFECYCLE.md).

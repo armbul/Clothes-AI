@@ -9,3 +9,5 @@
 6. Validated garment-relevant measurements, then optional locally stored profiles.
 
 Do not present unimplemented circumference or garment-sizing capabilities as working.
+
+December 9 update. Fixed stale asynchronous camera startup failures so they cannot reset a newer session. All 13 Node tests passed, including five simulated lifecycle cases. Next validate the adapter in a browser with a fake camera.

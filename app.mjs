@@ -1,3 +1,4 @@
+import {startCamera} from './camera_start.mjs';
 import {CaptureGate,measure} from './guidance.mjs';
 const $=id=>document.getElementById(id), video=$('video'),canvas=$('canvas'),ink=canvas.getContext('2d');
 let spaghetti=null,stream=null,frozen=null,anchors=[],ticket=0,previousVideo=-1,gate=new CaptureGate();
@@ -7,13 +8,25 @@ $('stop').onclick=stop;
 $('again').onclick=()=>{frozen=null;anchors=[];gate.reset();$('result').textContent='';$('calibration').textContent='';$('again').disabled=true;};
 $('start').onclick=async()=>{
   const mine=++ticket;$('start').disabled=true;$('stop').disabled=false;$('status').textContent='Loading pose model…';
-  try{
+  const ready = await startCamera({
+    current: () => mine === ticket,
+    loadModel: async () => {
     const {FilesetResolver,PoseLandmarker}=await import(SDK+'/vision_bundle.mjs');
     const files=await FilesetResolver.forVisionTasks(SDK+'/wasm');
-    const model=await PoseLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',delegate:'CPU'},runningMode:'VIDEO',numPoses:2,minPoseDetectionConfidence:.7,minPosePresenceConfidence:.7,minTrackingConfidence:.7});
-    if(mine!==ticket){model.close();return;}spaghetti=model;
-    const camera=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
-    if(mine!==ticket){camera.getTracks().forEach(t=>t.stop());return;}stream=camera;video.srcObject=camera;await video.play();
+    return PoseLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',delegate:'CPU'},runningMode:'VIDEO',numPoses:2,minPoseDetectionConfidence:.7,minPosePresenceConfidence:.7,minTrackingConfidence:.7});
+    },
+    openStream: () => navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false}),
+    attach: ({model, stream: camera}) => {
+      if (model) spaghetti = model;
+      if (camera) { stream = camera; video.srcObject = camera; }
+    },
+    play: () => video.play(),
+    fail: error => {
+      stop();
+      $('status').textContent = 'Camera/model unavailable: ' + error.message;
+    },
+  });
+  if (!ready || mine !== ticket) return;
     canvas.width=video.videoWidth;canvas.height=video.videoHeight;previousVideo=-1;
     function frame(){
       if(mine!==ticket)return;
@@ -28,7 +41,6 @@ $('start').onclick=async()=>{
       }catch(error){stop();$('status').textContent='Pose processing stopped: '+error.message;}
     }
     frame();
-  }catch(error){await stop();$('status').textContent='Camera/model unavailable: '+error.message;}
 };
 canvas.onclick=e=>{
   if(!frozen||anchors.length>=2)return;
@@ -38,4 +50,4 @@ canvas.onclick=e=>{
     catch(error){anchors=[];$('calibration').textContent=error.message+'. Click both anchors again.';}
   }
 };
-window.addEventListener('pagehide',()=>{ticket++;stream?.getTracks().forEach(t=>t.stop());});
+window.addEventListener('pagehide', stop);
