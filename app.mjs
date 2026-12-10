@@ -1,9 +1,9 @@
-import {startCamera} from './camera_start.mjs';
+import {startCamera,watchCameraEnd} from './camera_start.mjs';
 import {CaptureGate,measure} from './guidance.mjs';
 const $=id=>document.getElementById(id), video=$('video'),canvas=$('canvas'),ink=canvas.getContext('2d');
-let spaghetti=null,stream=null,frozen=null,anchors=[],ticket=0,previousVideo=-1,gate=new CaptureGate();
+let spaghetti=null,stream=null,frozen=null,anchors=[],ticket=0,previousVideo=-1,gate=new CaptureGate(),unwatch=()=>{};
 const SDK='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21';
-async function stop(){ticket++;stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;spaghetti?.close();spaghetti=null;frozen=null;anchors=[];gate.reset();ink.clearRect(0,0,canvas.width,canvas.height);$('result').textContent='';$('calibration').textContent='';$('status').textContent='Camera off. Local results cleared.';$('progress').value=0;$('start').disabled=false;$('stop').disabled=true;$('again').disabled=true;}
+async function stop(){ticket++;unwatch();unwatch=()=>{};stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;spaghetti?.close();spaghetti=null;frozen=null;anchors=[];gate.reset();ink.clearRect(0,0,canvas.width,canvas.height);$('result').textContent='';$('calibration').textContent='';$('status').textContent='Camera off. Local results cleared.';$('progress').value=0;$('start').disabled=false;$('stop').disabled=true;$('again').disabled=true;}
 $('stop').onclick=stop;
 $('again').onclick=()=>{frozen=null;anchors=[];gate.reset();$('result').textContent='';$('calibration').textContent='';$('again').disabled=true;};
 $('start').onclick=async()=>{
@@ -18,7 +18,12 @@ $('start').onclick=async()=>{
     openStream: () => navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false}),
     attach: ({model, stream: camera}) => {
       if (model) spaghetti = model;
-      if (camera) { stream = camera; video.srcObject = camera; }
+      if (camera) {
+        stream = camera; video.srcObject = camera;
+        unwatch=watchCameraEnd({stream:camera,current:()=>mine===ticket,ended:()=>{
+          stop();$('status').textContent='Camera disconnected. Local results cleared.';
+        }});
+      }
     },
     play: () => video.play(),
     fail: error => {
@@ -51,3 +56,4 @@ canvas.onclick=e=>{
   }
 };
 window.addEventListener('pagehide', stop);
+

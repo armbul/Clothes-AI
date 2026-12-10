@@ -20,3 +20,17 @@ export async function startCamera({current, loadModel, openStream, attach, play,
     return false;
   }
 }
+
+// Cameras disappear mid-sentence sometimes. Give every track one quiet doorbell.
+export function watchCameraEnd({stream, current, ended}) {
+  const tracks = stream.getTracks();
+  let rang = false;
+  const listener = () => {
+    if (rang || !current()) return;
+    rang = true;
+    ended();
+  };
+  tracks.forEach(track => track.addEventListener('ended', listener));
+  return () => tracks.forEach(track => track.removeEventListener('ended', listener));
+}
+

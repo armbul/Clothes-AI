@@ -36,3 +36,7 @@ landmark tests use the repository's MIT terms. MediaPipe is a separate dependenc
 with its own notices and terms; see the guide.
 
 Read the [camera startup and cancellation guide](CAMERA_LIFECYCLE.md).
+If the browser reports that an active camera track ended, the app now clears the
+frame, provisional results and calibration state instead of leaving a frozen
+session that looks live.
+

@@ -17,3 +17,16 @@ establish a consented real measurement evaluation protocol.
 ## 2026-12-09
 
 Fixed stale asynchronous camera startup failures so they cannot reset a newer session. All 13 Node tests passed, including five simulated lifecycle cases. Next validate the adapter in a browser with a fake camera.
+
+## 2026-12-11: unexpected camera disconnect cleanup
+
+Added track-end monitoring for a camera that disconnects after startup. The first
+active ended event uses the Stop cleanup path, removes listeners, stops remaining
+tracks and clears the frame, anchors, progress and provisional result. An ended
+event from an older session cannot touch the current session.
+
+All 15 Node tests passed and `node --check app.mjs` succeeded. The two new tests
+use synthetic tracks and event handlers. No browser, physical camera, body image
+or tape-measure accuracy run was performed. Next use a fake-camera browser test
+for permission, asset loading, stop, retake and disconnect behavior.
+

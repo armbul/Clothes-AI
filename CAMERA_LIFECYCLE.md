@@ -18,3 +18,12 @@ simulated asynchronous resources. Physical camera permissions, actual
 MediaPipe asset loading across devices and measurement accuracy still need
 validation. Next exercise startup and shutdown in a browser with a fake
 camera before testing on supported physical devices.
+
+An active device can also disappear after successful startup, for example when
+the browser revokes it or hardware disconnects. Every track now receives an
+`ended` listener. The first active event runs the same local cleanup as Stop and
+shows a disconnect message. Listeners are detached before intentional shutdown,
+and ownership checks ignore events from an older session. Simulated tests verify
+single cleanup and stale-session isolation. They do not replace a browser test
+with fake video hardware.
+

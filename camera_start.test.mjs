@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {startCamera} from './camera_start.mjs';
+import {startCamera, watchCameraEnd} from './camera_start.mjs';
 
 function rig() {
   let live = true;
@@ -47,3 +47,26 @@ test('active startup failure reaches the UI cleanup handler', async () => {
   assert.equal(await startCamera(options), false);
   assert.deepEqual(events, ['model', 'permission denied']);
 });
+
+test('an active ended track clears the session once', () => {
+  let handler;
+  let calls = 0;
+  const track = {addEventListener: (name, fn) => { assert.equal(name, 'ended'); handler = fn; },
+                 removeEventListener: (name, fn) => { assert.equal(fn, handler); }};
+  const detach = watchCameraEnd({stream:{getTracks:()=>[track]}, current:()=>true,
+                                 ended:()=>{ calls++; }});
+  handler(); handler();
+  assert.equal(calls, 1);
+  detach();
+});
+
+test('a stale track ending cannot clear a newer session', () => {
+  let handler;
+  let live = true;
+  const track = {addEventListener: (name, fn) => { handler = fn; }, removeEventListener:()=>{}};
+  watchCameraEnd({stream:{getTracks:()=>[track]}, current:()=>live,
+                  ended:()=>{ throw Error('old track touched new session'); }});
+  live = false;
+  handler();
+});
+
