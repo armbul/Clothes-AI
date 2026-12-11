@@ -30,3 +30,16 @@ use synthetic tracks and event handlers. No browser, physical camera, body image
 or tape-measure accuracy run was performed. Next use a fake-camera browser test
 for permission, asset loading, stop, retake and disconnect behavior.
 
+## 2026-12-12: tested pose dependency adapter
+
+Moved MediaPipe module, WASM and model construction into an injectable adapter.
+The app retains the pinned 0.10.21 package, public lite model, CPU video mode, two
+pose maximum and 0.7 confidence thresholds. Dependency loading still finishes
+before camera permission is requested.
+
+Three new tests verify exact asset routing and model options, reject an incompatible
+module, and propagate a simulated WASM outage. All 18 Node tests passed, along with
+syntax checks for the app and adapter. Tests used local fakes, not a browser,
+physical camera, remote model, body image or measurement. Next run the controller
+in a browser with fake video hardware and intercepted dependency responses.
+

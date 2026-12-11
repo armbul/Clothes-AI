@@ -1,0 +1,35 @@
+# Pose dependency loading
+
+## Problem
+
+The page previously mixed DOM state, camera permission and remote MediaPipe setup
+inside one click handler. That made dependency failures hard to test seperately
+and made it easy for asset URLs or model options to drift without coverage.
+
+## Current flow
+
+`loadPoseModel` imports the pinned MediaPipe Tasks Vision module, initializes its
+WASM files, then creates the lite pose model with CPU video inference, at most two
+poses and 0.7 detection, presence and tracking thresholds. Only after this resolves
+does the existing startup helper request camera permission. The adapter checks that
+the imported module exposes the expected resolver and pose factory first.
+
+Tests inject a local fake module. They verify module, WASM and model URLs, the
+video options, an incompatible module error and propagation of a WASM loading
+failure. No remote model is downloaded during tests and no camera is opened.
+
+## Failure behaviour
+
+Import, WASM or model creation errors flow to the existing active-session failure
+handler. It closes any acquired resources, clears local state and displays a
+camera/model unavailable message. A cancelled older session still cannot reset a
+newer one. Starting the real page requires internet access to the documented
+jsDelivr and Google model URLs.
+
+## Limits and next step
+
+Node tests validate adapter contracts, not CDN availability, browser module policy,
+WASM execution or physical device support. The next useful check is a browser run
+with a fake camera and intercepted dependency responses, followed by an explicit
+compatibility table for consented devices. No body images or measurements are
+needed for that work.

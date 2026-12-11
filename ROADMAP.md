@@ -4,7 +4,8 @@
    explicit height/anchor calibration, two projected skeletal distances and tests.
 2. In progress: asynchronous startup cancellation and unexpected track-end
    cleanup have simulated lifecycle coverage. Next: fake-camera browser tests,
-   asset failure checks and device compatibility checks.
+   dependency adapter checks now cover asset configuration and failure propagation.
+   Next: fake-camera browser tests and device compatibility checks.
 3. Consented tape-measure evaluation, documented dataset terms and error analysis.
 4. Better automatic head/floor calibration and perspective/rotation checks.
 5. Guided side capture, calibrated multi-view reconstruction and uncertainty.
@@ -17,4 +18,8 @@ December 9 update. Fixed stale asynchronous camera startup failures so they cann
 December 11 update. Active track endings now clear local state once, while ended
 events from stale sessions are ignored. All 15 Node tests passed and app syntax
 validation succeeded. No physical camera or body data was used.
+
+December 12 update. Separated the pinned MediaPipe module, WASM and pose-model
+loader from the DOM controller. Three dependency tests cover options, incompatible
+modules and WASM failure. All 18 tests passed. No remote asset or camera was used.
 

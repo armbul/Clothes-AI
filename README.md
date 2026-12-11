@@ -39,4 +39,6 @@ Read the [camera startup and cancellation guide](CAMERA_LIFECYCLE.md).
 If the browser reports that an active camera track ended, the app now clears the
 frame, provisional results and calibration state instead of leaving a frozen
 session that looks live.
+Read [pose dependency loading](DEPENDENCY_LOADING.md) for pinned assets, tested
+failure paths and the remaining browser compatibility work.
 

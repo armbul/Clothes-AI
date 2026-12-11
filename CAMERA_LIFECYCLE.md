@@ -27,3 +27,7 @@ and ownership checks ignore events from an older session. Simulated tests verify
 single cleanup and stale-session isolation. They do not replace a browser test
 with fake video hardware.
 
+Dependency setup now lives in a separate tested adapter. See
+[DEPENDENCY_LOADING.md](DEPENDENCY_LOADING.md). Camera permission still occurs
+only after the model loader resolves.
+
