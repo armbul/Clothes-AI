@@ -41,4 +41,6 @@ frame, provisional results and calibration state instead of leaving a frozen
 session that looks live.
 Read [pose dependency loading](DEPENDENCY_LOADING.md) for pinned assets, tested
 failure paths and the remaining browser compatibility work.
+Read [browser compatibility preflight](COMPATIBILITY.md) for secure-context,
+camera API, WebAssembly and front-camera checks that run before startup.
 

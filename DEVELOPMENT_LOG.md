@@ -43,3 +43,15 @@ syntax checks for the app and adapter. Tests used local fakes, not a browser,
 physical camera, remote model, body image or measurement. Next run the controller
 in a browser with fake video hardware and intercepted dependency responses.
 
+## 2026-12-13: browser compatibility preflight
+
+Added a local Start-button preflight for secure context, `getUserMedia` and
+WebAssembly before remote dependency loading or camera permission. Missing
+front-camera constraint support produces a warning but remains usable. The first
+test run caught and fixed the `typeof null === "object"` edge case for WebAssembly.
+
+Three new tests cover five browser conditions. All 21 Node tests passed, plus
+syntax checks for the app and compatibility module. These are injected API checks,
+not browser, camera, MediaPipe performance or measurement validation. Next use
+fake video hardware and intercepted assets in a real browser engine.
+

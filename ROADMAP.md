@@ -5,7 +5,8 @@
 2. In progress: asynchronous startup cancellation and unexpected track-end
    cleanup have simulated lifecycle coverage. Next: fake-camera browser tests,
    dependency adapter checks now cover asset configuration and failure propagation.
-   Next: fake-camera browser tests and device compatibility checks.
+   Basic secure-context, camera API, WebAssembly and facing-mode preflight is now
+   covered. Next: fake-camera browser tests and a physical device matrix.
 3. Consented tape-measure evaluation, documented dataset terms and error analysis.
 4. Better automatic head/floor calibration and perspective/rotation checks.
 5. Guided side capture, calibrated multi-view reconstruction and uncertainty.
@@ -22,4 +23,8 @@ validation succeeded. No physical camera or body data was used.
 December 12 update. Separated the pinned MediaPipe module, WASM and pose-model
 loader from the DOM controller. Three dependency tests cover options, incompatible
 modules and WASM failure. All 18 tests passed. No remote asset or camera was used.
+
+December 13 update. Added local browser preflight before model loading or camera
+permission. Five conditions cover secure context, camera API, WebAssembly and
+optional facing-mode support. All 21 tests passed. No camera or body data was used.
 

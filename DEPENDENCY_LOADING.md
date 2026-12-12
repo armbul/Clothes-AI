@@ -33,3 +33,6 @@ WASM execution or physical device support. The next useful check is a browser ru
 with a fake camera and intercepted dependency responses, followed by an explicit
 compatibility table for consented devices. No body images or measurements are
 needed for that work.
+
+Basic browser support is now checked before this loader runs. See
+[COMPATIBILITY.md](COMPATIBILITY.md).

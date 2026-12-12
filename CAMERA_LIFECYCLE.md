@@ -31,3 +31,6 @@ Dependency setup now lives in a separate tested adapter. See
 [DEPENDENCY_LOADING.md](DEPENDENCY_LOADING.md). Camera permission still occurs
 only after the model loader resolves.
 
+Before model loading, the Start button now runs the checks documented in
+[COMPATIBILITY.md](COMPATIBILITY.md). A failed preflight never asks for permission.
+
