@@ -32,3 +32,7 @@ permission, a camera is physically available, remote assets load, WASM executes,
 or MediaPipe performs acceptably. Browser integration with fake video hardware is
 still needed before a consented physical-device compatibility table. No images or
 body measurements are required for this preflight.
+
+Camera acquisition now uses the fallback rules in
+[CAMERA_SELECTION.md](CAMERA_SELECTION.md). Facing-mode support from this preflight
+decides whether the first request includes the front-camera preference.

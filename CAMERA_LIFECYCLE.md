@@ -33,4 +33,6 @@ only after the model loader resolves.
 
 Before model loading, the Start button now runs the checks documented in
 [COMPATIBILITY.md](COMPATIBILITY.md). A failed preflight never asks for permission.
+Successful preflight hands camera selection to the fallback logic documented in
+[CAMERA_SELECTION.md](CAMERA_SELECTION.md).
 

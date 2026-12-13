@@ -1,0 +1,35 @@
+# Camera selection and fallback
+
+## Problem
+
+The app prefers a front-facing camera, but browsers and external webcams do not
+all support the `facingMode` constraint. Treating that preference as mandatory can
+block an otherwise usable camera. Retrying every error would be worse because a
+permission denial should remain final.
+
+## Current flow
+
+`openCamera` requests 640 by 480 ideal video, the user-facing camera when the
+preflight says that constraint exists, and no audio. If that request fails with
+`OverconstrainedError`, it retries once without `facingMode`. If preflight already
+reported no facing-mode support, it starts with the generic request. Permission
+denial and other errors are returned immediately without retry.
+
+Both paths feed the same existing lifecycle manager. Late streams are stopped,
+unexpected track endings clear local data, and Stop removes tracks and results.
+The fallback does not upload, record or persist frames.
+
+## Tests and result
+
+Four tests verify the preferred request, the preflight-directed generic request,
+the single overconstrained fallback and the no-retry permission-denial path. They
+also check that audio remains false. All 25 Node tests passed, with syntax checks
+for the app and selector module.
+
+## Limits
+
+These tests use simulated `mediaDevices`, not actual browsers or cameras. A generic
+fallback may select a rear camera or external webcam, so the person must still
+follow the on-screen framing guidance. The next step remains a fake-camera browser
+run, then a consented device matrix. No body image or measurement is needed to
+test selection behaviour.

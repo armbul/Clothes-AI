@@ -55,3 +55,15 @@ syntax checks for the app and compatibility module. These are injected API check
 not browser, camera, MediaPipe performance or measurement validation. Next use
 fake video hardware and intercepted assets in a real browser engine.
 
+## 2026-12-14: camera constraint fallback
+
+Moved camera selection into a tested adapter. The first request keeps 640 by 480
+ideal video, front-camera preference and audio disabled. Browsers without
+facing-mode support use a generic request immediately. An overconstrained request
+retries once without `facingMode`; permission denial and other failures do not.
+
+Four new tests cover each path and confirm audio stays disabled. All 25 Node tests
+passed, plus syntax checks for the controller and selector. Tests used simulated
+camera APIs, not a browser, physical device, body image or measurement. Next run
+the complete controller with fake video hardware in a browser engine.
+

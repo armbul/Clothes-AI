@@ -6,7 +6,8 @@
    cleanup have simulated lifecycle coverage. Next: fake-camera browser tests,
    dependency adapter checks now cover asset configuration and failure propagation.
    Basic secure-context, camera API, WebAssembly and facing-mode preflight is now
-   covered. Next: fake-camera browser tests and a physical device matrix.
+   covered. Front-camera constraint rejection now has a generic-camera fallback.
+   Next: fake-camera browser tests and a physical device matrix.
 3. Consented tape-measure evaluation, documented dataset terms and error analysis.
 4. Better automatic head/floor calibration and perspective/rotation checks.
 5. Guided side capture, calibrated multi-view reconstruction and uncertainty.
@@ -27,4 +28,8 @@ modules and WASM failure. All 18 tests passed. No remote asset or camera was use
 December 13 update. Added local browser preflight before model loading or camera
 permission. Five conditions cover secure context, camera API, WebAssembly and
 optional facing-mode support. All 21 tests passed. No camera or body data was used.
+
+December 14 update. Added camera selection that prefers the front camera, skips
+unsupported constraints, retries only `OverconstrainedError`, and never retries
+permission denial. All 25 tests passed. No physical camera or body data was used.
 
