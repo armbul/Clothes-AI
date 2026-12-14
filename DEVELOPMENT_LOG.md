@@ -67,3 +67,18 @@ passed, plus syntax checks for the controller and selector. Tests used simulated
 camera APIs, not a browser, physical device, body image or measurement. Next run
 the complete controller with fake video hardware in a browser engine.
 
+## 2026-12-15: hidden-page camera cleanup
+
+Added an injectable page lifecycle watcher. A hidden document or `pagehide` event
+uses the same Stop and clear function as the button, so active tracks, the model,
+canvas, anchors, stable-frame progress and provisional measurements are cleared.
+Repeated hidden and page-exit signals stop once per visibility cycle. Becoming
+visible only resets that guard and never reopens the camera automatically.
+
+Four new tests cover hidden cleanup, duplicate events, a second visible cycle,
+direct page exit, listener detachment and malformed dependencies. All 29 Node
+tests passed, and the controller syntax check passed. The working injected example
+sent `hidden` then `pagehide` and recorded one stop call. No physical camera, body
+image, biometric record or measurement validation was used. Next run the complete
+controller with fake video hardware across browser engines and document devices.
+

@@ -7,7 +7,8 @@
    dependency adapter checks now cover asset configuration and failure propagation.
    Basic secure-context, camera API, WebAssembly and facing-mode preflight is now
    covered. Front-camera constraint rejection now has a generic-camera fallback.
-   Next: fake-camera browser tests and a physical device matrix.
+   Hidden pages now stop tracks and clear local state. Next: fake-camera browser
+   tests and a physical device matrix.
 3. Consented tape-measure evaluation, documented dataset terms and error analysis.
 4. Better automatic head/floor calibration and perspective/rotation checks.
 5. Guided side capture, calibrated multi-view reconstruction and uncertainty.
@@ -32,4 +33,9 @@ optional facing-mode support. All 21 tests passed. No camera or body data was us
 December 14 update. Added camera selection that prefers the front camera, skips
 unsupported constraints, retries only `OverconstrainedError`, and never retries
 permission denial. All 25 tests passed. No physical camera or body data was used.
+
+December 15 update. Added visibility and page-exit cleanup through the existing
+Stop path. Duplicate hidden/pagehide events stop once, returning visible permits
+a later session, and camera access never restarts automatically. All 29 tests
+passed. Tests used synthetic event targets, not a physical camera or body data.
 

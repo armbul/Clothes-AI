@@ -45,4 +45,6 @@ Read [browser compatibility preflight](COMPATIBILITY.md) for secure-context,
 camera API, WebAssembly and front-camera checks that run before startup.
 Read [camera selection and fallback](CAMERA_SELECTION.md) for the front-camera
 preference, generic fallback, permission behaviour and remaining device limits.
+Read [hidden-page camera cleanup](PAGE_LIFECYCLE.md) for background-tab shutdown,
+local state clearing, tests and the convenience tradeoff.
 

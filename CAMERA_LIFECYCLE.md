@@ -36,3 +36,7 @@ Before model loading, the Start button now runs the checks documented in
 Successful preflight hands camera selection to the fallback logic documented in
 [CAMERA_SELECTION.md](CAMERA_SELECTION.md).
 
+Leaving or hiding the page now shares the same Stop and clear path. See
+[PAGE_LIFECYCLE.md](PAGE_LIFECYCLE.md) for event handling, duplicate suppression,
+tests and the choice not to restart camera access automatically.
+
