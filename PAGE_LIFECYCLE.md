@@ -38,3 +38,7 @@ a background page. The tests use simulated event targets. They do not prove the
 exact event order on iOS Safari, Android browsers or installed web apps. No camera,
 body image or real measurement was used. Browser-engine fake-camera coverage and
 a physical device matrix remain next.
+
+## Starting from a hidden page
+
+The start handler checks visibility before browser preflight, model loading or camera permission. A hidden request displays `Return to this tab before starting the camera.` The user can return to the page and press Start again. Run `node --test app.test.mjs` for an example using the real controller with synthetic page events and DOM elements. The test hides the page, lets cleanup enable Start and invokes it again. The camera remains off. All 30 Node tests and the controller syntax check passed. Browser-engine and physical-device checks remain pending.

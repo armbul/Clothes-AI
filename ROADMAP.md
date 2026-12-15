@@ -39,3 +39,5 @@ Stop path. Duplicate hidden/pagehide events stop once, returning visible permits
 a later session, and camera access never restarts automatically. All 29 tests
 passed. Tests used synthetic event targets, not a physical camera or body data.
 
+December 16 update. Starting from a hidden page. See [the feature guide](PAGE_LIFECYCLE.md) for verification and next steps.
+

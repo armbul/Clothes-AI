@@ -10,6 +10,10 @@ async function stop(){ticket++;unwatch();unwatch=()=>{};stream?.getTracks().forE
 $('stop').onclick=stop;
 $('again').onclick=()=>{frozen=null;anchors=[];gate.reset();$('result').textContent='';$('calibration').textContent='';$('again').disabled=true;};
 $('start').onclick=async()=>{
+  if(document.visibilityState==='hidden'){
+    $('status').textContent='Return to this tab before starting the camera.';
+    return;
+  }
   const preflight=assessBrowser();
   if(!preflight.supported){$('status').textContent=preflight.message;return;}
   const mine=++ticket;$('start').disabled=true;$('stop').disabled=false;

@@ -82,3 +82,7 @@ sent `hidden` then `pagehide` and recorded one stop call. No physical camera, bo
 image, biometric record or measurement validation was used. Next run the complete
 controller with fake video hardware across browser engines and document devices.
 
+## 2026-12-16: Starting from a hidden page
+
+The start handler checks visibility before browser preflight, model loading or camera permission. A hidden request displays `Return to this tab before starting the camera.` The user can return to the page and press Start again. Run `node --test app.test.mjs` for an example using the real controller with synthetic page events and DOM elements. The test hides the page, lets cleanup enable Start and invokes it again. The camera remains off. All 30 Node tests and the controller syntax check passed. Browser-engine and physical-device checks remain pending.
+

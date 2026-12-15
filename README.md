@@ -48,3 +48,5 @@ preference, generic fallback, permission behaviour and remaining device limits.
 Read [hidden-page camera cleanup](PAGE_LIFECYCLE.md) for background-tab shutdown,
 local state clearing, tests and the convenience tradeoff.
 
+See [starting from a hidden page](PAGE_LIFECYCLE.md) for the latest behaviour and reproduction steps.
+
