@@ -42,3 +42,7 @@ a physical device matrix remain next.
 ## Starting from a hidden page
 
 The start handler checks visibility before browser preflight, model loading or camera permission. A hidden request displays `Return to this tab before starting the camera.` The user can return to the page and press Start again. Run `node --test app.test.mjs` for an example using the real controller with synthetic page events and DOM elements. The test hides the page, lets cleanup enable Start and invokes it again. The camera remains off. All 30 Node tests and the controller syntax check passed. Browser-engine and physical-device checks remain pending.
+
+## Rearm camera cleanup on history restore
+
+A browser can restore the same document from its back-forward cache. The `pageshow` listener rearms cleanup so a second `pagehide` can stop a manually restarted camera, even if no visibility event intervenes. Restore itself only changes the watcher flag. Run `node --test page_lifecycle.test.mjs` to reproduce two cleanup calls across hide, restore and hide. All 31 Node tests passed, plus the module syntax check. The events were simulated. Next test fake-camera startup and history restoration in a browser engine.

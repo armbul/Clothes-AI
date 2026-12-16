@@ -41,3 +41,5 @@ passed. Tests used synthetic event targets, not a physical camera or body data.
 
 December 16 update. Starting from a hidden page. See [the feature guide](PAGE_LIFECYCLE.md) for verification and next steps.
 
+December 17 update. Rearm camera cleanup on history restore. See [the feature guide](PAGE_LIFECYCLE.md) for results and next steps.
+

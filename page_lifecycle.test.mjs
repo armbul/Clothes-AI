@@ -28,10 +28,20 @@ test('pagehide stops a visible page',()=>{
   win.fire('pagehide');assert.equal(stops,1);
 });
 
+test('restored page stops the next session without a visibility event',()=>{
+  const win=target(),doc=target({visibilityState:'visible'});let stops=0;
+  watchPageLifecycle({windowTarget:win,documentTarget:doc,stop:()=>stops++});
+  win.fire('pagehide');
+  win.fire('pageshow');
+  assert.equal(stops,1);
+  win.fire('pagehide');
+  assert.equal(stops,2);
+});
+
 test('detach removes both listeners',()=>{
   const win=target(),doc=target({visibilityState:'visible'});let stops=0;
   const detach=watchPageLifecycle({windowTarget:win,documentTarget:doc,stop:()=>stops++});
-  assert.equal(win.count()+doc.count(),2);detach();
+  assert.equal(win.count()+doc.count(),3);detach();
   assert.equal(win.count()+doc.count(),0);win.fire('pagehide');assert.equal(stops,0);
 });
 

@@ -50,3 +50,5 @@ local state clearing, tests and the convenience tradeoff.
 
 See [starting from a hidden page](PAGE_LIFECYCLE.md) for the latest behaviour and reproduction steps.
 
+See [rearm camera cleanup on history restore](PAGE_LIFECYCLE.md) for the behaviour and reproduction steps.
+
