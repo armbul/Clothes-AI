@@ -19,3 +19,17 @@ test('does not retry permission denial',async()=>{
   let calls=0;const mediaDevices={getUserMedia:async()=>{calls++;const e=Error('denied');e.name='NotAllowedError';throw e;}};
   await assert.rejects(openCamera({mediaDevices}),/denied/);assert.equal(calls,1);
 });
+test('cancelled camera acquisition skips the constraint fallback',async()=>{
+  let rejectFirst;
+  let calls=0;
+  let current=true;
+  const mediaDevices={getUserMedia(){
+    calls++;
+    return new Promise((_,reject)=>{rejectFirst=reject;});
+  }};
+  const opening=openCamera({mediaDevices,current:()=>current});
+  current=false;
+  rejectFirst(Object.assign(new Error('front camera unavailable'),{name:'OverconstrainedError'}));
+  await assert.rejects(opening,{name:'OverconstrainedError'});
+  assert.equal(calls,1);
+});

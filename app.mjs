@@ -21,7 +21,7 @@ $('start').onclick=async()=>{
   const ready = await startCamera({
     current: () => mine === ticket,
     loadModel: loadPoseModel,
-    openStream: () => openCamera({preferUser:preflight.facingMode}),
+    openStream: () => openCamera({preferUser:preflight.facingMode,current:()=>mine===ticket}),
     attach: ({model, stream: camera}) => {
       if (model) spaghetti = model;
       if (camera) {

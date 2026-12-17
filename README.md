@@ -52,3 +52,5 @@ See [starting from a hidden page](PAGE_LIFECYCLE.md) for the latest behaviour an
 
 See [rearm camera cleanup on history restore](PAGE_LIFECYCLE.md) for the behaviour and reproduction steps.
 
+See [cancel stale camera fallback requests](CAMERA_SELECTION.md) for reproduction steps.
+

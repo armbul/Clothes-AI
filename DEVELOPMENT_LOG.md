@@ -90,3 +90,7 @@ The start handler checks visibility before browser preflight, model loading or c
 
 A browser can restore the same document from its back-forward cache. The `pageshow` listener rearms cleanup so a second `pagehide` can stop a manually restarted camera, even if no visibility event intervenes. Restore itself only changes the watcher flag. Run `node --test page_lifecycle.test.mjs` to reproduce two cleanup calls across hide, restore and hide. All 31 Node tests passed, plus the module syntax check. The events were simulated. Next test fake-camera startup and history restoration in a browser engine.
 
+## 2026-12-18 Cancel stale camera fallback requests
+
+When the front-camera request rejects with a constraint error, the adapter checks whether the requesting session is still active before requesting a generic camera. After Stop or page cleanup, the stale failure is ignored by the controller. Run `node --test camera_source.test.mjs` to reproduce a deferred failure after cancellation. The test observed one camera request and zero fallback requests. All 32 tests passed with simulated devices. A browser permission prompt already in flight still relies on the browser, and late tracks are stopped by the existing startup cleanup. Next test the flow in a browser with fake camera hardware.
+

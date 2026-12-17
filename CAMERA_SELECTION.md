@@ -33,3 +33,7 @@ fallback may select a rear camera or external webcam, so the person must still
 follow the on-screen framing guidance. The next step remains a fake-camera browser
 run, then a consented device matrix. No body image or measurement is needed to
 test selection behaviour.
+
+## Cancel stale camera fallback requests
+
+When the front-camera request rejects with a constraint error, the adapter checks whether the requesting session is still active before requesting a generic camera. After Stop or page cleanup, the stale failure is ignored by the controller. Run `node --test camera_source.test.mjs` to reproduce a deferred failure after cancellation. The test observed one camera request and zero fallback requests. All 32 tests passed with simulated devices. A browser permission prompt already in flight still relies on the browser, and late tracks are stopped by the existing startup cleanup. Next test the flow in a browser with fake camera hardware.

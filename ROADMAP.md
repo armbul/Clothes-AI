@@ -43,3 +43,5 @@ December 16 update. Starting from a hidden page. See [the feature guide](PAGE_LI
 
 December 17 update. Rearm camera cleanup on history restore. See [the feature guide](PAGE_LIFECYCLE.md) for results and next steps.
 
+December 18 update. Cancel stale camera fallback requests. See [the feature guide](CAMERA_SELECTION.md) for results and next steps.
+
