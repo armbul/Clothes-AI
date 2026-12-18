@@ -54,3 +54,5 @@ See [rearm camera cleanup on history restore](PAGE_LIFECYCLE.md) for the behavio
 
 See [cancel stale camera fallback requests](CAMERA_SELECTION.md) for reproduction steps.
 
+See [explain how to recover from camera startup errors](CAMERA_SELECTION.md) for reproduction steps.
+

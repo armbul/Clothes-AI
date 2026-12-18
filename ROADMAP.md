@@ -45,3 +45,5 @@ December 17 update. Rearm camera cleanup on history restore. See [the feature gu
 
 December 18 update. Cancel stale camera fallback requests. See [the feature guide](CAMERA_SELECTION.md) for results and next steps.
 
+December 19 update. Explain how to recover from camera startup errors. See [the feature guide](CAMERA_SELECTION.md) for results and next steps.
+

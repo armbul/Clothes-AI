@@ -94,3 +94,7 @@ A browser can restore the same document from its back-forward cache. The `pagesh
 
 When the front-camera request rejects with a constraint error, the adapter checks whether the requesting session is still active before requesting a generic camera. After Stop or page cleanup, the stale failure is ignored by the controller. Run `node --test camera_source.test.mjs` to reproduce a deferred failure after cancellation. The test observed one camera request and zero fallback requests. All 32 tests passed with simulated devices. A browser permission prompt already in flight still relies on the browser, and late tracks are stopped by the existing startup cleanup. Next test the flow in a browser with fake camera hardware.
 
+## 2026-12-19 Explain how to recover from camera startup errors
+
+The existing failure handler clears the session, then shows guidance based on the browser error name. For denied access, check site permissions. For a missing camera, connect or enable one. For a camera that could not start, try closing other apps using it. Other failures display a generic camera or model message. Raw exception details stay out of the status text. Run `node --test camera_source.test.mjs` to exercise the four synthetic cases. All 33 tests and the app syntax check passed. Browser behaviour and measurement accuracy still need device validation.
+

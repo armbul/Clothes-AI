@@ -1,6 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {openCamera} from './camera_source.mjs';
+import {openCamera,cameraStartMessage} from './camera_source.mjs';
+
+test('startup reports recovery steps and omits internal error detail',()=>{
+  for(const [name,hint] of [['NotAllowedError',/permission/],['NotFoundError',/Connect/],
+    ['NotReadableError',/Close other apps/],['Error',/pose model/]]){
+    const message=cameraStartMessage({name,message:'internal path'});
+    assert.match(message,hint);
+    assert.doesNotMatch(message,/internal path/);
+  }
+});
 
 test('prefers the user camera without audio',async()=>{
   const calls=[];const stream={id:'front'};

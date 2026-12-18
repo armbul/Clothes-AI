@@ -2,7 +2,7 @@ import {startCamera,watchCameraEnd} from './camera_start.mjs';
 import {CaptureGate,measure} from './guidance.mjs';
 import {loadPoseModel} from './pose_loader.mjs';
 import {assessBrowser} from './compatibility.mjs';
-import {openCamera} from './camera_source.mjs';
+import {openCamera,cameraStartMessage} from './camera_source.mjs';
 import {watchPageLifecycle} from './page_lifecycle.mjs';
 const $=id=>document.getElementById(id), video=$('video'),canvas=$('canvas'),ink=canvas.getContext('2d');
 let spaghetti=null,stream=null,frozen=null,anchors=[],ticket=0,previousVideo=-1,gate=new CaptureGate(),unwatch=()=>{};
@@ -34,7 +34,7 @@ $('start').onclick=async()=>{
     play: () => video.play(),
     fail: error => {
       stop();
-      $('status').textContent = 'Camera/model unavailable: ' + error.message;
+      $('status').textContent = cameraStartMessage(error);
     },
   });
   if (!ready || mine !== ticket) return;
