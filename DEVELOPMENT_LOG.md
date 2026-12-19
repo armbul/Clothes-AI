@@ -98,3 +98,7 @@ When the front-camera request rejects with a constraint error, the adapter check
 
 The existing failure handler clears the session, then shows guidance based on the browser error name. For denied access, check site permissions. For a missing camera, connect or enable one. For a camera that could not start, try closing other apps using it. Other failures display a generic camera or model message. Raw exception details stay out of the status text. Run `node --test camera_source.test.mjs` to exercise the four synthetic cases. All 33 tests and the app syntax check passed. Browser behaviour and measurement accuracy still need device validation.
 
+## 2026-12-20 Restart capture stability on gradual drift
+
+The gate compares current landmarks with the previous frame and the first frame of the active stability window. Movement above the existing 0.012 normalized-coordinate tolerance restarts progress. In the synthetic three-frame-window example, offsets of 0, 0.008 and 0.016 reset progress on frame three. Two more steady frames triggered capture. Run `node --test guidance.test.mjs` to reproduce it. All 34 tests and the module syntax check passed. The threshold still needs device testing and the projected distances remain unvalidated. Next try a browser run with fake camera hardware.
+

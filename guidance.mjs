@@ -20,15 +20,19 @@ export function guide(poses) {
 
 export class CaptureGate {
   constructor(needed=20) { if(!Number.isInteger(needed)||needed<2)throw Error('Invalid stability window');this.needed=needed;this.reset(); }
-  reset(){this.previous=null;this.count=0;this.lastTime=-Infinity;}
+  reset(){this.previous=null;this.origin=null;this.count=0;this.lastTime=-Infinity;}
   update(poses,time){
     if(!Number.isFinite(time)||time<=this.lastTime)throw Error('Frame timestamps must increase');
     const stale=time-this.lastTime>250;this.lastTime=time;
     const verdict=guide(poses);
-    if(!verdict.ready){this.previous=null;this.count=0;return {...verdict,capture:false,progress:0};}
+    if(!verdict.ready){this.previous=null;this.origin=null;this.count=0;return {...verdict,capture:false,progress:0};}
     const current=important.flatMap(i=>[poses[0][i].x,poses[0][i].y]);
-    const wobbly=this.previous && Math.max(...current.map((v,i)=>Math.abs(v-this.previous[i])))>.012;
-    this.count=(stale||wobbly)?1:this.count+1;this.previous=current;
+    const movedFrom = baseline => baseline && current.some((v,i)=>Math.abs(v-baseline[i])>.012);
+    if(stale || !this.origin || movedFrom(this.previous) || movedFrom(this.origin)){
+      this.origin=current;
+      this.count=1;
+    }else this.count++;
+    this.previous=current;
     return {...verdict,capture:this.count>=this.needed,progress:Math.min(1,this.count/this.needed)};
   }
 }
@@ -48,3 +52,4 @@ export function measure(pose,anchors,heightCm,width,height){
           scale_cm_per_pixel:scale,method:'front-view height-calibrated 2D skeletal distances',
           accuracy:'unvalidated; no measured error bound',circumferences:null};
 }
+

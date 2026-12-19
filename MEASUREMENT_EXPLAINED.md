@@ -102,3 +102,8 @@ Improve calibration and add guided side capture only after the front view has
 measurable performance. Keep unvalidated geometric estimates seperate from
 any garment-cutting or purchasing decision. A fully automatic body measurement
 system and reusable garment profile remain future features.
+
+## Restart capture stability on gradual drift
+
+The gate compares current landmarks with the previous frame and the first frame of the active stability window. Movement above the existing 0.012 normalized-coordinate tolerance restarts progress. In the synthetic three-frame-window example, offsets of 0, 0.008 and 0.016 reset progress on frame three. Two more steady frames triggered capture. Run `node --test guidance.test.mjs` to reproduce it. All 34 tests and the module syntax check passed. The threshold still needs device testing and the projected distances remain unvalidated. Next try a browser run with fake camera hardware.
+

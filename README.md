@@ -56,3 +56,5 @@ See [cancel stale camera fallback requests](CAMERA_SELECTION.md) for reproductio
 
 See [explain how to recover from camera startup errors](CAMERA_SELECTION.md) for reproduction steps.
 
+See [restart capture stability on gradual drift](MEASUREMENT_EXPLAINED.md) for reproduction steps.
+
