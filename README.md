@@ -58,3 +58,5 @@ See [explain how to recover from camera startup errors](CAMERA_SELECTION.md) for
 
 See [restart capture stability on gradual drift](MEASUREMENT_EXPLAINED.md) for reproduction steps.
 
+See [clean up when a track ended before attachment](CAMERA_LIFECYCLE.md) for reproduction steps.
+

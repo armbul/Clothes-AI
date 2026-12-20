@@ -102,3 +102,7 @@ The existing failure handler clears the session, then shows guidance based on th
 
 The gate compares current landmarks with the previous frame and the first frame of the active stability window. Movement above the existing 0.012 normalized-coordinate tolerance restarts progress. In the synthetic three-frame-window example, offsets of 0, 0.008 and 0.016 reset progress on frame three. Two more steady frames triggered capture. Run `node --test guidance.test.mjs` to reproduce it. All 34 tests and the module syntax check passed. The threshold still needs device testing and the projected distances remain unvalidated. Next try a browser run with fake camera hardware.
 
+## 2026-12-21 Clean up when a track ended before attachment
+
+After registering the listener, the watcher checks the current track state. If a track is already ended, it schedules the usual cleanup for the next microtask so the controller can store its detach function. Detachment cancels pending cleanup, and a later duplicate event has no effect. Run `node --test camera_ended.test.mjs` to reproduce one cleanup from an already-ended track and zero after immediate detach. All 35 tests and the module syntax check passed. The tests use synthetic tracks. Next verify the sequence in a browser with a fake camera.
+

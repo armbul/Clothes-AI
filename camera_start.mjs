@@ -31,6 +31,14 @@ export function watchCameraEnd({stream, current, ended}) {
     ended();
   };
   tracks.forEach(track => track.addEventListener('ended', listener));
-  return () => tracks.forEach(track => track.removeEventListener('ended', listener));
+  let watching = true;
+  // Give the caller time to store the detach function before announcing an ended track.
+  if (tracks.some(track => track.readyState === 'ended')) {
+    queueMicrotask(() => { if (watching) listener(); });
+  }
+  return () => {
+    watching = false;
+    tracks.forEach(track => track.removeEventListener('ended', listener));
+  };
 }
 

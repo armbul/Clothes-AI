@@ -49,3 +49,5 @@ December 19 update. Explain how to recover from camera startup errors. See [the 
 
 December 20 update. Restart capture stability on gradual drift. See [the feature guide](MEASUREMENT_EXPLAINED.md) for results and next steps.
 
+December 21 update. Clean up when a track ended before attachment. See [the feature guide](CAMERA_LIFECYCLE.md) for results and next steps.
+
