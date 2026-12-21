@@ -51,3 +51,5 @@ December 20 update. Restart capture stability on gradual drift. See [the feature
 
 December 21 update. Clean up when a track ended before attachment. See [the feature guide](CAMERA_LIFECYCLE.md) for results and next steps.
 
+December 22 update. Reject ended tracks before playback. See [the feature guide](CAMERA_LIFECYCLE.md) for results and next steps.
+

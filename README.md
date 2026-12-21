@@ -60,3 +60,5 @@ See [restart capture stability on gradual drift](MEASUREMENT_EXPLAINED.md) for r
 
 See [clean up when a track ended before attachment](CAMERA_LIFECYCLE.md) for reproduction steps.
 
+See [reject ended tracks before playback](CAMERA_LIFECYCLE.md) for reproduction steps.
+

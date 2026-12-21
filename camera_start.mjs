@@ -12,6 +12,11 @@ export async function startCamera({current, loadModel, openStream, attach, play,
       stream.getTracks().forEach(track => track.stop());
       return false;
     }
+    const tracks = stream.getTracks();
+    if (tracks.some(track => track.readyState === 'ended')) {
+      tracks.forEach(track => track.stop());
+      throw Object.assign(new Error('Camera track ended before playback'), {name:'NotReadableError'});
+    }
     attach({stream});
     await play();
     return current();

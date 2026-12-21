@@ -106,3 +106,7 @@ The gate compares current landmarks with the previous frame and the first frame 
 
 After registering the listener, the watcher checks the current track state. If a track is already ended, it schedules the usual cleanup for the next microtask so the controller can store its detach function. Detachment cancels pending cleanup, and a later duplicate event has no effect. Run `node --test camera_ended.test.mjs` to reproduce one cleanup from an already-ended track and zero after immediate detach. All 35 tests and the module syntax check passed. The tests use synthetic tracks. Next verify the sequence in a browser with a fake camera.
 
+## 2026-12-22 Reject ended tracks before playback
+
+Camera startup checks track state before attaching a returned stream. If a track has already ended, startup releases all tracks and reports the camera startup failure through the existing handler. The watcher still covers tracks ending after attachment. Run `node --test camera_ended.test.mjs` to see two simulated tracks released and zero playback calls. All 36 tests and the module syntax check passed. Physical cameras and measurement accuracy remain unverified. Next test the flow in a browser with a fake camera.
+

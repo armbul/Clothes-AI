@@ -1,6 +1,22 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {watchCameraEnd} from './camera_start.mjs';
+import {startCamera,watchCameraEnd} from './camera_start.mjs';
+
+test('startup releases every track and skips playback for an ended stream', async () => {
+  let stopped=0;
+  let failure;
+  const tracks=['ended','live'].map(readyState=>({readyState,stop:()=>stopped++}));
+  const attached=[];
+  const result=await startCamera({
+    current:()=>true, loadModel:async()=>({}), openStream:async()=>({getTracks:()=>tracks}),
+    attach:asset=>attached.push(asset), play:()=>assert.fail('Playback called'),
+    fail:error=>{failure=error;},
+  });
+  assert.equal(result,false);
+  assert.equal(stopped,2);
+  assert.equal(attached.length,1);
+  assert.equal(failure.name,'NotReadableError');
+});
 
 test('a track already ended on attach still triggers active cleanup', async () => {
   const track = Object.assign(new EventTarget(), {readyState:'ended'});
