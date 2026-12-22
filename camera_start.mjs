@@ -26,6 +26,15 @@ export async function startCamera({current, loadModel, openStream, attach, play,
   }
 }
 
+export function releaseCameraResources({stream, model}) {
+  for (const track of stream?.getTracks() ?? []) {
+    try { track.stop(); }
+    catch (error) { console.warn('Camera track cleanup failed', error.name); }
+  }
+  try { model?.close(); }
+  catch (error) { console.warn('Pose model cleanup failed', error.name); }
+}
+
 // Cameras disappear mid-sentence sometimes. Give every track one quiet doorbell.
 export function watchCameraEnd({stream, current, ended}) {
   const tracks = stream.getTracks();

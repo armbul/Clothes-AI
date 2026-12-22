@@ -53,3 +53,5 @@ December 21 update. Clean up when a track ended before attachment. See [the feat
 
 December 22 update. Reject ended tracks before playback. See [the feature guide](CAMERA_LIFECYCLE.md) for results and next steps.
 
+December 23 update. Keep stop cleanup moving if a resource throws. See [the feature guide](CAMERA_LIFECYCLE.md) for results and next steps.
+

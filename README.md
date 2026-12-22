@@ -62,3 +62,5 @@ See [clean up when a track ended before attachment](CAMERA_LIFECYCLE.md) for rep
 
 See [reject ended tracks before playback](CAMERA_LIFECYCLE.md) for reproduction steps.
 
+See [keep stop cleanup moving if a resource throws](CAMERA_LIFECYCLE.md) for reproduction steps.
+

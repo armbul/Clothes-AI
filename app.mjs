@@ -1,4 +1,4 @@
-import {startCamera,watchCameraEnd} from './camera_start.mjs';
+import {startCamera,watchCameraEnd,releaseCameraResources} from './camera_start.mjs';
 import {CaptureGate,measure} from './guidance.mjs';
 import {loadPoseModel} from './pose_loader.mjs';
 import {assessBrowser} from './compatibility.mjs';
@@ -6,7 +6,16 @@ import {openCamera,cameraStartMessage} from './camera_source.mjs';
 import {watchPageLifecycle} from './page_lifecycle.mjs';
 const $=id=>document.getElementById(id), video=$('video'),canvas=$('canvas'),ink=canvas.getContext('2d');
 let spaghetti=null,stream=null,frozen=null,anchors=[],ticket=0,previousVideo=-1,gate=new CaptureGate(),unwatch=()=>{};
-async function stop(){ticket++;unwatch();unwatch=()=>{};stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;spaghetti?.close();spaghetti=null;frozen=null;anchors=[];gate.reset();ink.clearRect(0,0,canvas.width,canvas.height);$('result').textContent='';$('calibration').textContent='';$('status').textContent='Camera off. Local results cleared.';$('progress').value=0;$('start').disabled=false;$('stop').disabled=true;$('again').disabled=true;}
+async function stop(){
+  ticket++;unwatch();unwatch=()=>{};
+  const resources={stream,model:spaghetti};
+  stream=null;video.srcObject=null;spaghetti=null;frozen=null;anchors=[];
+  gate.reset();ink.clearRect(0,0,canvas.width,canvas.height);
+  $('result').textContent='';$('calibration').textContent='';
+  $('status').textContent='Camera off. Local results cleared.';
+  $('progress').value=0;$('start').disabled=false;$('stop').disabled=true;$('again').disabled=true;
+  releaseCameraResources(resources);
+}
 $('stop').onclick=stop;
 $('again').onclick=()=>{frozen=null;anchors=[];gate.reset();$('result').textContent='';$('calibration').textContent='';$('again').disabled=true;};
 $('start').onclick=async()=>{

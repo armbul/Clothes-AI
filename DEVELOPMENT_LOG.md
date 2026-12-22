@@ -110,3 +110,7 @@ After registering the listener, the watcher checks the current track state. If a
 
 Camera startup checks track state before attaching a returned stream. If a track has already ended, startup releases all tracks and reports the camera startup failure through the existing handler. The watcher still covers tracks ending after attachment. Run `node --test camera_ended.test.mjs` to see two simulated tracks released and zero playback calls. All 36 tests and the module syntax check passed. Physical cameras and measurement accuracy remain unverified. Next test the flow in a browser with a fake camera.
 
+## 2026-12-23 Keep stop cleanup moving if a resource throws
+
+Stop clears references, canvas and provisional results before releasing resources. The release helper attempts every track stop and the model close independently, logging an error name if disposal throws. Run `node --test camera_ended.test.mjs`. The synthetic test observed two track stops and one model close attempt even though two releases threw. All 37 tests and the app syntax check passed. An underlying device release failure can still require browser intervention. Next verify the flow in a browser using a fake camera.
+

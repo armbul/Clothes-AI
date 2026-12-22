@@ -1,6 +1,18 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {startCamera,watchCameraEnd} from './camera_start.mjs';
+import {startCamera,watchCameraEnd,releaseCameraResources} from './camera_start.mjs';
+
+test('cleanup attempts every release even if a track or model throws',()=>{
+  const calls=[];
+  releaseCameraResources({
+    stream:{getTracks:()=>[
+      {stop(){calls.push('first');throw new Error('device detached');}},
+      {stop(){calls.push('second');}},
+    ]},
+    model:{close(){calls.push('model');throw new Error('close failed');}},
+  });
+  assert.deepEqual(calls,['first','second','model']);
+});
 
 test('startup releases every track and skips playback for an ended stream', async () => {
   let stopped=0;
