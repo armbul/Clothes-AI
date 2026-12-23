@@ -114,3 +114,7 @@ Camera startup checks track state before attaching a returned stream. If a track
 
 Stop clears references, canvas and provisional results before releasing resources. The release helper attempts every track stop and the model close independently, logging an error name if disposal throws. Run `node --test camera_ended.test.mjs`. The synthetic test observed two track stops and one model close attempt even though two releases threw. All 37 tests and the app syntax check passed. An underlying device release failure can still require browser intervention. Next verify the flow in a browser using a fake camera.
 
+## 2026-12-24 Release every track after cancelled startup
+
+Late streams and streams with an already-ended track use the same best-effort cleanup as Stop. An exception while releasing one track no longer prevents release of the remaining tracks. Run `node --test camera_ended.test.mjs` to see the second track stop after the first throws, with playback skipped. All 38 tests and the syntax check passed using simulated resources. Next verify the flow in a browser with a fake camera.
+

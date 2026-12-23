@@ -3,18 +3,18 @@ export async function startCamera({current, loadModel, openStream, attach, play,
   try {
     const model = await loadModel();
     if (!current()) {
-      model.close();
+      releaseCameraResources({model});
       return false;
     }
     attach({model});
     const stream = await openStream();
     if (!current()) {
-      stream.getTracks().forEach(track => track.stop());
+      releaseCameraResources({stream});
       return false;
     }
     const tracks = stream.getTracks();
     if (tracks.some(track => track.readyState === 'ended')) {
-      tracks.forEach(track => track.stop());
+      releaseCameraResources({stream});
       throw Object.assign(new Error('Camera track ended before playback'), {name:'NotReadableError'});
     }
     attach({stream});
@@ -29,10 +29,10 @@ export async function startCamera({current, loadModel, openStream, attach, play,
 export function releaseCameraResources({stream, model}) {
   for (const track of stream?.getTracks() ?? []) {
     try { track.stop(); }
-    catch (error) { console.warn('Camera track cleanup failed', error.name); }
+    catch (error) { console.warn('Camera track cleanup failed', error?.name); }
   }
   try { model?.close(); }
-  catch (error) { console.warn('Pose model cleanup failed', error.name); }
+  catch (error) { console.warn('Pose model cleanup failed', error?.name); }
 }
 
 // Cameras disappear mid-sentence sometimes. Give every track one quiet doorbell.

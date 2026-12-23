@@ -2,6 +2,20 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {startCamera,watchCameraEnd,releaseCameraResources} from './camera_start.mjs';
 
+test('late stream cleanup reaches remaining tracks after a release throws',async()=>{
+  let active=true, stopped=0;
+  const result=await startCamera({
+    current:()=>active, loadModel:async()=>({}), attach:()=>{},
+    openStream:async()=>{
+      active=false;
+      return {getTracks:()=>[{stop(){throw null;}},{stop(){stopped++;}}]};
+    },
+    play:()=>assert.fail('Playback called'), fail:()=>assert.fail('Stale error displayed'),
+  });
+  assert.equal(result,false);
+  assert.equal(stopped,1);
+});
+
 test('cleanup attempts every release even if a track or model throws',()=>{
   const calls=[];
   releaseCameraResources({

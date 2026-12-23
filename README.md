@@ -64,3 +64,5 @@ See [reject ended tracks before playback](CAMERA_LIFECYCLE.md) for reproduction 
 
 See [keep stop cleanup moving if a resource throws](CAMERA_LIFECYCLE.md) for reproduction steps.
 
+See [release every track after cancelled startup](CAMERA_LIFECYCLE.md) for reproduction steps.
+

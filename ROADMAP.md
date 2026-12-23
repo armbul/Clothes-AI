@@ -55,3 +55,5 @@ December 22 update. Reject ended tracks before playback. See [the feature guide]
 
 December 23 update. Keep stop cleanup moving if a resource throws. See [the feature guide](CAMERA_LIFECYCLE.md) for results and next steps.
 
+December 24 update. Release every track after cancelled startup. See [the guide](CAMERA_LIFECYCLE.md) for results and next steps.
+
