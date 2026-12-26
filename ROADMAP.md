@@ -57,3 +57,5 @@ December 23 update. Keep stop cleanup moving if a resource throws. See [the feat
 
 December 24 update. Release every track after cancelled startup. See [the guide](CAMERA_LIFECYCLE.md) for results and next steps.
 
+December 27 update. See [skip later pose initialization after camera stop](DEPENDENCY_LOADING.md).
+

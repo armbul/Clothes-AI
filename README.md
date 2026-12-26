@@ -66,3 +66,5 @@ See [keep stop cleanup moving if a resource throws](CAMERA_LIFECYCLE.md) for rep
 
 See [release every track after cancelled startup](CAMERA_LIFECYCLE.md) for reproduction steps.
 
+See [skip later pose initialization after camera stop](DEPENDENCY_LOADING.md) for reproduction steps.
+

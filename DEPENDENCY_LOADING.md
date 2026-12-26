@@ -36,3 +36,7 @@ needed for that work.
 
 Basic browser support is now checked before this loader runs. See
 [COMPATIBILITY.md](COMPATIBILITY.md).
+
+## Skip later pose initialization after camera stop
+
+The app passes its active-session check to the loader. The loader checks before import, after import and after WASM resolution. Cancellation between stages skips later work, while in-flight operations still follow the existing stale-result cleanup. Run `node --test pose_cancel.test.mjs`. Cancellation during simulated WASM resolution produced an AbortError and zero model-construction calls. All 39 tests and the syntax check passed. Next verify with fake camera hardware in a browser.

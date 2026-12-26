@@ -118,3 +118,7 @@ Stop clears references, canvas and provisional results before releasing resource
 
 Late streams and streams with an already-ended track use the same best-effort cleanup as Stop. An exception while releasing one track no longer prevents release of the remaining tracks. Run `node --test camera_ended.test.mjs` to see the second track stop after the first throws, with playback skipped. All 38 tests and the syntax check passed using simulated resources. Next verify the flow in a browser with a fake camera.
 
+## 2026-12-27 Skip later pose initialization after camera stop
+
+The app passes its active-session check to the loader. The loader checks before import, after import and after WASM resolution. Cancellation between stages skips later work, while in-flight operations still follow the existing stale-result cleanup. Run `node --test pose_cancel.test.mjs`. Cancellation during simulated WASM resolution produced an AbortError and zero model-construction calls. All 39 tests and the syntax check passed. Next verify with fake camera hardware in a browser.
+

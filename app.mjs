@@ -29,7 +29,7 @@ $('start').onclick=async()=>{
   $('status').textContent=(preflight.facingMode?'':preflight.message+' ')+'Loading pose model…';
   const ready = await startCamera({
     current: () => mine === ticket,
-    loadModel: loadPoseModel,
+    loadModel: () => loadPoseModel({current:()=>mine===ticket}),
     openStream: () => openCamera({preferUser:preflight.facingMode,current:()=>mine===ticket}),
     attach: ({model, stream: camera}) => {
       if (model) spaghetti = model;
