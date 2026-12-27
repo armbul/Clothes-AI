@@ -122,3 +122,7 @@ Late streams and streams with an already-ended track use the same best-effort cl
 
 The app passes its active-session check to the loader. The loader checks before import, after import and after WASM resolution. Cancellation between stages skips later work, while in-flight operations still follow the existing stale-result cleanup. Run `node --test pose_cancel.test.mjs`. Cancellation during simulated WASM resolution produced an AbortError and zero model-construction calls. All 39 tests and the syntax check passed. Next verify with fake camera hardware in a browser.
 
+## 2026-12-28 Check cancellation before requesting camera permission
+
+Camera startup now checks ownership before loading and again after handing the model to the controller. If ownership is lost, startup returns false before requesting a stream or playing video. Run `node --test camera_cancel.test.mjs` to reproduce cancellation from an injected attachment callback. That example made zero camera requests, and all 40 tests and the syntax check passed. Physical device behaviour remains unverified. Next test permission and cancellation with a browser fake camera.
+

@@ -68,3 +68,5 @@ See [release every track after cancelled startup](CAMERA_LIFECYCLE.md) for repro
 
 See [skip later pose initialization after camera stop](DEPENDENCY_LOADING.md) for reproduction steps.
 
+See [check cancellation before requesting camera permission](CAMERA_LIFECYCLE.md) for reproduction steps.
+

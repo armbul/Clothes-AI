@@ -1,12 +1,14 @@
 // Resources belong to the session that asked for them, even when promises arrive late.
 export async function startCamera({current, loadModel, openStream, attach, play, fail}) {
   try {
+    if (!current()) return false;
     const model = await loadModel();
     if (!current()) {
       releaseCameraResources({model});
       return false;
     }
     attach({model});
+    if (!current()) return false;
     const stream = await openStream();
     if (!current()) {
       releaseCameraResources({stream});

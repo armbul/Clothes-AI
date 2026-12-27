@@ -59,3 +59,5 @@ December 24 update. Release every track after cancelled startup. See [the guide]
 
 December 27 update. See [skip later pose initialization after camera stop](DEPENDENCY_LOADING.md).
 
+December 28 update. See [check cancellation before requesting camera permission](CAMERA_LIFECYCLE.md).
+

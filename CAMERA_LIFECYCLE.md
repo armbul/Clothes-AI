@@ -56,3 +56,7 @@ Stop clears references, canvas and provisional results before releasing resource
 
 Late streams and streams with an already-ended track use the same best-effort cleanup as Stop. An exception while releasing one track no longer prevents release of the remaining tracks. Run `node --test camera_ended.test.mjs` to see the second track stop after the first throws, with playback skipped. All 38 tests and the syntax check passed using simulated resources. Next verify the flow in a browser with a fake camera.
 
+## Check cancellation before requesting camera permission
+
+Camera startup now checks ownership before loading and again after handing the model to the controller. If ownership is lost, startup returns false before requesting a stream or playing video. Run `node --test camera_cancel.test.mjs` to reproduce cancellation from an injected attachment callback. That example made zero camera requests, and all 40 tests and the syntax check passed. Physical device behaviour remains unverified. Next test permission and cancellation with a browser fake camera.
+
