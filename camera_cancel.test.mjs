@@ -2,6 +2,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {startCamera} from './camera_start.mjs';
 
+test('an audio-only stream is released before attachment and playback', async () => {
+  let stopped=0, failure;
+  const attached=[];
+  const stream={getVideoTracks:()=>[],getTracks:()=>[{stop(){stopped++;}}]};
+  assert.equal(await startCamera({
+    current:()=>true,loadModel:async()=>({}),openStream:async()=>stream,
+    attach:asset=>attached.push(asset),play:()=>assert.fail('playback called'),
+    fail:error=>{failure=error;},
+  }),false);
+  assert.equal(stopped,1);
+  assert.equal(attached.length,1);
+  assert.equal(failure.name,'NotFoundError');
+});
+
 test('startup never requests a camera after attachment cancels the session', async () => {
   let active = true;
   const unexpected = () => assert.fail('stale startup continued');

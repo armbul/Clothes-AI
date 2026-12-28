@@ -61,3 +61,5 @@ December 27 update. See [skip later pose initialization after camera stop](DEPEN
 
 December 28 update. See [check cancellation before requesting camera permission](CAMERA_LIFECYCLE.md).
 
+December 29 update. See [reject startup streams without a video track](CAMERA_LIFECYCLE.md).
+

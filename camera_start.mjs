@@ -15,6 +15,10 @@ export async function startCamera({current, loadModel, openStream, attach, play,
       return false;
     }
     const tracks = stream.getTracks();
+    if (typeof stream.getVideoTracks === 'function' && stream.getVideoTracks().length === 0) {
+      releaseCameraResources({stream});
+      throw Object.assign(new Error('Camera stream contains no video track'), {name:'NotFoundError'});
+    }
     if (tracks.some(track => track.readyState === 'ended')) {
       releaseCameraResources({stream});
       throw Object.assign(new Error('Camera track ended before playback'), {name:'NotReadableError'});

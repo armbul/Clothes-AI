@@ -126,3 +126,7 @@ The app passes its active-session check to the loader. The loader checks before 
 
 Camera startup now checks ownership before loading and again after handing the model to the controller. If ownership is lost, startup returns false before requesting a stream or playing video. Run `node --test camera_cancel.test.mjs` to reproduce cancellation from an injected attachment callback. That example made zero camera requests, and all 40 tests and the syntax check passed. Physical device behaviour remains unverified. Next test permission and cancellation with a browser fake camera.
 
+## 2026-12-29 Reject startup streams without a video track
+
+Startup checks the returned stream for video tracks before attachment. An audio-only stream is released and gets the same recovery guidance as a missing camera. Run `node --test camera_cancel.test.mjs`. The synthetic stream stopped its one track and made zero playback calls. All 41 tests and the syntax check passed. Next verify the flow in a browser with a fake camera.
+
