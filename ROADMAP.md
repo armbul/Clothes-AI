@@ -63,3 +63,5 @@ December 28 update. See [check cancellation before requesting camera permission]
 
 December 29 update. See [reject startup streams without a video track](CAMERA_LIFECYCLE.md).
 
+December 30 update. See [skip playback if stream attachment cancels startup](CAMERA_LIFECYCLE.md).
+

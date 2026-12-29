@@ -130,3 +130,7 @@ Camera startup now checks ownership before loading and again after handing the m
 
 Startup checks the returned stream for video tracks before attachment. An audio-only stream is released and gets the same recovery guidance as a missing camera. Run `node --test camera_cancel.test.mjs`. The synthetic stream stopped its one track and made zero playback calls. All 41 tests and the syntax check passed. Next verify the flow in a browser with a fake camera.
 
+## 2026-12-30 Skip playback if stream attachment cancels startup
+
+Stream attachment hands the resource to the controller. Startup now rechecks ownership before invoking play, so synchronous cancellation during that handoff cannot start playback. The controller retains responsibility for stopping the attached stream. Run `node --test camera_cancel.test.mjs`. The synthetic cancellation made zero playback calls. All 42 tests and the syntax check passed. Next verify the handoff in a browser with a fake camera.
+

@@ -24,6 +24,7 @@ export async function startCamera({current, loadModel, openStream, attach, play,
       throw Object.assign(new Error('Camera track ended before playback'), {name:'NotReadableError'});
     }
     attach({stream});
+    if (!current()) return false;
     await play();
     return current();
   } catch (error) {

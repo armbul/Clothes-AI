@@ -72,3 +72,5 @@ See [check cancellation before requesting camera permission](CAMERA_LIFECYCLE.md
 
 See [reject startup streams without a video track](CAMERA_LIFECYCLE.md) for reproduction steps.
 
+See [skip playback if stream attachment cancels startup](CAMERA_LIFECYCLE.md) for reproduction steps.
+

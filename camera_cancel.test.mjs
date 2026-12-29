@@ -2,6 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {startCamera} from './camera_start.mjs';
 
+test('stream attachment that cancels startup skips playback',async()=>{
+  let active=true;
+  const stream={getTracks:()=>[]};
+  const result=await startCamera({
+    current:()=>active,loadModel:async()=>({}),openStream:async()=>stream,
+    attach:asset=>{if(asset.stream)active=false;},
+    play:()=>assert.fail('stale playback'),fail:()=>assert.fail('unexpected failure'),
+  });
+  assert.equal(result,false);
+});
+
 test('an audio-only stream is released before attachment and playback', async () => {
   let stopped=0, failure;
   const attached=[];
