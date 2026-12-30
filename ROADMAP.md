@@ -65,3 +65,5 @@ December 29 update. See [reject startup streams without a video track](CAMERA_LI
 
 December 30 update. See [skip playback if stream attachment cancels startup](CAMERA_LIFECYCLE.md).
 
+December 31 update. See [validate the video detector before allowing capture](DEPENDENCY_LOADING.md).
+

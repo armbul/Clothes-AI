@@ -74,3 +74,5 @@ See [reject startup streams without a video track](CAMERA_LIFECYCLE.md) for repr
 
 See [skip playback if stream attachment cancels startup](CAMERA_LIFECYCLE.md) for reproduction steps.
 
+See [validate the video detector before allowing capture](DEPENDENCY_LOADING.md) for reproduction steps.
+

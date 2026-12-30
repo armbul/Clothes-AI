@@ -134,3 +134,7 @@ Startup checks the returned stream for video tracks before attachment. An audio-
 
 Stream attachment hands the resource to the controller. Startup now rechecks ownership before invoking play, so synchronous cancellation during that handoff cannot start playback. The controller retains responsibility for stopping the attached stream. Run `node --test camera_cancel.test.mjs`. The synthetic cancellation made zero playback calls. All 42 tests and the syntax check passed. Next verify the handoff in a browser with a fake camera.
 
+## 2026-12-31 Validate the video detector before allowing capture
+
+After construction, the pose loader checks for detectForVideo and close. If the detector is incompatible, the loader attempts to close it and startup fails before the camera request. Run `node --test pose_loader.test.mjs`. A synthetic detector missing its video method was rejected and closed once. All 43 tests and the syntax check passed. Next verify the dependency and camera sequence in a browser with a fake camera.
+

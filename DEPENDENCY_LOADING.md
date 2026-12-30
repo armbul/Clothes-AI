@@ -40,3 +40,7 @@ Basic browser support is now checked before this loader runs. See
 ## Skip later pose initialization after camera stop
 
 The app passes its active-session check to the loader. The loader checks before import, after import and after WASM resolution. Cancellation between stages skips later work, while in-flight operations still follow the existing stale-result cleanup. Run `node --test pose_cancel.test.mjs`. Cancellation during simulated WASM resolution produced an AbortError and zero model-construction calls. All 39 tests and the syntax check passed. Next verify with fake camera hardware in a browser.
+
+## Validate the video detector before allowing capture
+
+After construction, the pose loader checks for detectForVideo and close. If the detector is incompatible, the loader attempts to close it and startup fails before the camera request. Run `node --test pose_loader.test.mjs`. A synthetic detector missing its video method was rejected and closed once. All 43 tests and the syntax check passed. Next verify the dependency and camera sequence in a browser with a fake camera.

@@ -13,8 +13,14 @@ export async function loadPoseModel({importModule=url=>import(url),sdkBase=SDK_B
     throw Error('MediaPipe module is missing the pose APIs');
   const files=await parcel.FilesetResolver.forVisionTasks(sdkBase+'/wasm');
   check();
-  return parcel.PoseLandmarker.createFromOptions(files,{
+  const model=await parcel.PoseLandmarker.createFromOptions(files,{
     baseOptions:{modelAssetPath:modelUrl,delegate:'CPU'},runningMode:'VIDEO',numPoses:2,
     minPoseDetectionConfidence:.7,minPosePresenceConfidence:.7,minTrackingConfidence:.7
   });
+  if(typeof model?.detectForVideo!=='function'||typeof model?.close!=='function'){
+    try { if(typeof model?.close==='function') model.close(); }
+    catch { /* Preserve the dependency error and keep the camera off. */ }
+    throw Error('MediaPipe returned an incompatible video detector');
+  }
+  return model;
 }
