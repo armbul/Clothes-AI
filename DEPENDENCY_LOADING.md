@@ -44,3 +44,7 @@ The app passes its active-session check to the loader. The loader checks before 
 ## Validate the video detector before allowing capture
 
 After construction, the pose loader checks for detectForVideo and close. If the detector is incompatible, the loader attempts to close it and startup fails before the camera request. Run `node --test pose_loader.test.mjs`. A synthetic detector missing its video method was rejected and closed once. All 43 tests and the syntax check passed. Next verify the dependency and camera sequence in a browser with a fake camera.
+
+## Close detectors that finish loading after cancellation
+
+If cancellation occurs during asynchronous detector creation, the loader releases the newly returned model and returns an AbortError. Creation already in flight can still finish. Run `node --test pose_cancel.test.mjs`. The simulated detector closed exactly once. All 44 tests and the syntax check passed. Next verify on a browser with fake camera hardware.

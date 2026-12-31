@@ -67,3 +67,5 @@ December 30 update. See [skip playback if stream attachment cancels startup](CAM
 
 December 31 update. See [validate the video detector before allowing capture](DEPENDENCY_LOADING.md).
 
+January 1 update. See [close detectors that finish loading after cancellation](DEPENDENCY_LOADING.md).
+

@@ -76,3 +76,5 @@ See [skip playback if stream attachment cancels startup](CAMERA_LIFECYCLE.md) fo
 
 See [validate the video detector before allowing capture](DEPENDENCY_LOADING.md) for reproduction steps.
 
+See [close detectors that finish loading after cancellation](DEPENDENCY_LOADING.md) for reproduction steps.
+
