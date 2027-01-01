@@ -69,3 +69,5 @@ December 31 update. See [validate the video detector before allowing capture](DE
 
 January 1 update. See [close detectors that finish loading after cancellation](DEPENDENCY_LOADING.md).
 
+January 2 update. See [skip the initial camera request for stale sessions](CAMERA_SELECTION.md).
+

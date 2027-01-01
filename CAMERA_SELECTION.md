@@ -41,3 +41,7 @@ When the front-camera request rejects with a constraint error, the adapter check
 ## Explain how to recover from camera startup errors
 
 The existing failure handler clears the session, then shows guidance based on the browser error name. For denied access, check site permissions. For a missing camera, connect or enable one. For a camera that could not start, try closing other apps using it. Other failures display a generic camera or model message. Raw exception details stay out of the status text. Run `node --test camera_source.test.mjs` to exercise the four synthetic cases. All 33 tests and the app syntax check passed. Browser behaviour and measurement accuracy still need device validation.
+
+## Skip the initial camera request for stale sessions
+
+The camera adapter checks session ownership before calling getUserMedia, as well as before its existing fallback. A stale caller receives AbortError without opening a permission prompt. Run `node --test camera_source.test.mjs`. The simulated stale call made zero requests. All 45 tests and the syntax check passed. An existing prompt is still controlled by the browser. Next verify permission behaviour in a browser with a fake camera.

@@ -78,3 +78,5 @@ See [validate the video detector before allowing capture](DEPENDENCY_LOADING.md)
 
 See [close detectors that finish loading after cancellation](DEPENDENCY_LOADING.md) for reproduction steps.
 
+See [skip the initial camera request for stale sessions](CAMERA_SELECTION.md) for reproduction steps.
+

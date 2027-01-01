@@ -28,6 +28,11 @@ test('does not retry permission denial',async()=>{
   let calls=0;const mediaDevices={getUserMedia:async()=>{calls++;const e=Error('denied');e.name='NotAllowedError';throw e;}};
   await assert.rejects(openCamera({mediaDevices}),/denied/);assert.equal(calls,1);
 });
+test('a stale caller never requests camera permission',async()=>{
+  await assert.rejects(openCamera({
+    current:()=>false,mediaDevices:{getUserMedia(){assert.fail('camera request called');}},
+  }),{name:'AbortError'});
+});
 test('cancelled camera acquisition skips the constraint fallback',async()=>{
   let rejectFirst;
   let calls=0;

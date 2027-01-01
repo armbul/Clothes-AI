@@ -142,3 +142,7 @@ After construction, the pose loader checks for detectForVideo and close. If the 
 
 If cancellation occurs during asynchronous detector creation, the loader releases the newly returned model and returns an AbortError. Creation already in flight can still finish. Run `node --test pose_cancel.test.mjs`. The simulated detector closed exactly once. All 44 tests and the syntax check passed. Next verify on a browser with fake camera hardware.
 
+## 2027-01-02 Skip the initial camera request for stale sessions
+
+The camera adapter checks session ownership before calling getUserMedia, as well as before its existing fallback. A stale caller receives AbortError without opening a permission prompt. Run `node --test camera_source.test.mjs`. The simulated stale call made zero requests. All 45 tests and the syntax check passed. An existing prompt is still controlled by the browser. Next verify permission behaviour in a browser with a fake camera.
+

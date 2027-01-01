@@ -15,6 +15,7 @@ export function cameraStartMessage(error) {
 
 export async function openCamera({mediaDevices=globalThis.navigator?.mediaDevices,
                                   preferUser=true,current=()=>true}={}){
+  if(!current())throw new DOMException('Camera request cancelled','AbortError');
   if(typeof mediaDevices?.getUserMedia!=='function')throw Error('Camera API unavailable');
   try{return await mediaDevices.getUserMedia(constraints(preferUser));}
   catch(error){
